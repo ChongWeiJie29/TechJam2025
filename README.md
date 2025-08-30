@@ -7,7 +7,7 @@ Redactify is a mobile application that aims to protect users' privacy in the mat
 ## Problem Statement
 This project was done as part of TechJam 2025, following the track: *7. Privacy Meets AI: Building a Safer Digital Future* (AI for Privacy).
 
-As AI technologies rapidly integrate into our daily lives, it is becoming increasingly important to be mindful of the things we post online which may compromise our privacy. 
+As user-generated content on social media continues to grow, so does the risk of unintentionally sharing personally identifiable information (PII) such as faces, IDs, card details in images and videos. Once posted, this sensitive data can be exploited for identity theft, stalking, or other malicious activities, leading to privacy violations, reputational damage, and potential legal consequences. Manual review of content is time-consuming, prone to human error, and unscalable—especially for platforms processing millions of uploads daily.
 
 ## Features
 - Option to capture image/video from phone camera or upload existing media from phone gallery.
