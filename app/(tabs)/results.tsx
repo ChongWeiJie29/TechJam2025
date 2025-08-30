@@ -9,11 +9,11 @@ import {
 import { useState } from "react";
 import * as MediaLibrary from "expo-media-library";
 import * as FileSystem from "expo-file-system";
+import { Image } from "expo-image";
 
 import ParallaxScrollView from "@/components/ParallaxScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
-import { IconSymbol } from "@/components/ui/IconSymbol";
 import MediaCarousel from "@/components/MediaCarousel";
 
 import { useRedaction } from "@/contexts/RedactionContext";
@@ -116,11 +116,9 @@ export default function Results() {
     <ParallaxScrollView
       headerBackgroundColor={{ light: "#D0D0D0", dark: "#353636" }}
       headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
-          style={styles.headerImage}
+        <Image
+          source={require("@/assets/images/andrew-seaman--m88z7ily-w-unsplash.jpg")}
+          style={styles.homeLogo}
         />
       }
     >
@@ -227,5 +225,12 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: "#8884",
+  },
+  homeLogo: {
+    height: 250,
+    width: 500,
+    bottom: 0,
+    left: 0,
+    position: "absolute",
   },
 });
