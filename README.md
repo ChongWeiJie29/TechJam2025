@@ -27,6 +27,8 @@ The following examples show the kinds of sensitive PII that are redacted from th
 5. User confirms decision and presses the button to send.
 6. After a short moment, the resulting redacted image/video is rendered onto the screen, allowing the user to save the redacted image/video to their phone storage.
 
+![appflow_image](appflow.png)
+
 ## Architecture
 ![architecture_image](architecture.png)
 
