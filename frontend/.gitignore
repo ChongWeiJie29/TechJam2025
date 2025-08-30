@@ -40,3 +40,12 @@ yarn-error.*
 
 # builds
 ios/
+
+*venv
+*datasets
+*models
+*runs
+*yolo11n.pt
+
+*__pycache__
+*pipeline_result

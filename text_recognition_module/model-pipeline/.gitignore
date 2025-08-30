@@ -1,0 +1,5 @@
+venv
+datasets
+models
+runs
+yolo11n.pt

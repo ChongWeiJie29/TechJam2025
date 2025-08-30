@@ -1,0 +1,51 @@
+/home/nicholas_tyy/.local/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/nicholas_tyy/.local/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+  warnings.warn(msg)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Some weights of VisionEncoderDecoderModel were not initialized from the model checkpoint at microsoft/trocr-base-printed and are newly initialized: ['encoder.pooler.dense.bias', 'encoder.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Loading weights from checkpoint (weights/craft_mlt_25k.pth)
+Traceback (most recent call last):
+  File "/home/nicholas_tyy/.local/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py", line 1737, in convert_slow_tokenizer
+    ).converted()
+  File "/home/nicholas_tyy/.local/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py", line 1631, in converted
+    tokenizer = self.tokenizer()
+  File "/home/nicholas_tyy/.local/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py", line 1624, in tokenizer
+    vocab_scores, merges = self.extract_vocab_merges_from_model(self.vocab_file)
+  File "/home/nicholas_tyy/.local/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py", line 1600, in extract_vocab_merges_from_model
+    bpe_ranks = load_tiktoken_bpe(tiktoken_url)
+  File "/home/nicholas_tyy/.local/lib/python3.10/site-packages/tiktoken/load.py", line 158, in load_tiktoken_bpe
+    contents = read_file_cached(tiktoken_bpe_file, expected_hash)
+  File "/home/nicholas_tyy/.local/lib/python3.10/site-packages/tiktoken/load.py", line 48, in read_file_cached
+    cache_key = hashlib.sha1(blobpath.encode()).hexdigest()
+AttributeError: 'NoneType' object has no attribute 'encode'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/nicholas_tyy/GitHub_repos/techjam/CRAFT-pytorch/run_ocr_pipeline.py", line 715, in <module>
+    main()
+  File "/home/nicholas_tyy/GitHub_repos/techjam/CRAFT-pytorch/run_ocr_pipeline.py", line 682, in main
+    pipe = OCRPipeline(cfg, lexicon=lex)
+  File "/home/nicholas_tyy/GitHub_repos/techjam/CRAFT-pytorch/run_ocr_pipeline.py", line 561, in __init__
+    self.rec_heavy_hand = TrOCRRecognizer(cfg.handwritten_model, self.device)
+  File "/home/nicholas_tyy/GitHub_repos/techjam/CRAFT-pytorch/run_ocr_pipeline.py", line 391, in __init__
+    self.processor = TrOCRProcessor.from_pretrained(model_name)
+  File "/home/nicholas_tyy/.local/lib/python3.10/site-packages/transformers/processing_utils.py", line 1312, in from_pretrained
+    args = cls._get_arguments_from_pretrained(pretrained_model_name_or_path, **kwargs)
+  File "/home/nicholas_tyy/.local/lib/python3.10/site-packages/transformers/processing_utils.py", line 1371, in _get_arguments_from_pretrained
+    args.append(attribute_class.from_pretrained(pretrained_model_name_or_path, **kwargs))
+  File "/home/nicholas_tyy/.local/lib/python3.10/site-packages/transformers/models/auto/tokenization_auto.py", line 1116, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+  File "/home/nicholas_tyy/.local/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 2069, in from_pretrained
+    return cls._from_pretrained(
+  File "/home/nicholas_tyy/.local/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 2315, in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+  File "/home/nicholas_tyy/.local/lib/python3.10/site-packages/transformers/models/xlm_roberta/tokenization_xlm_roberta_fast.py", line 108, in __init__
+    super().__init__(
+  File "/home/nicholas_tyy/.local/lib/python3.10/site-packages/transformers/tokenization_utils_fast.py", line 139, in __init__
+    fast_tokenizer = convert_slow_tokenizer(self, from_tiktoken=True)
+  File "/home/nicholas_tyy/.local/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py", line 1739, in convert_slow_tokenizer
+    raise ValueError(
+ValueError: Converting from SentencePiece and Tiktoken failed, if a converter for SentencePiece is available, provide a model path with a SentencePiece tokenizer.model file.Currently available slow->fast converters: ['AlbertTokenizer', 'BartTokenizer', 'BarthezTokenizer', 'BertTokenizer', 'BigBirdTokenizer', 'BlenderbotTokenizer', 'CamembertTokenizer', 'CLIPTokenizer', 'CodeGenTokenizer', 'ConvBertTokenizer', 'DebertaTokenizer', 'DebertaV2Tokenizer', 'DistilBertTokenizer', 'DPRReaderTokenizer', 'DPRQuestionEncoderTokenizer', 'DPRContextEncoderTokenizer', 'ElectraTokenizer', 'FNetTokenizer', 'FunnelTokenizer', 'GPT2Tokenizer', 'HerbertTokenizer', 'LayoutLMTokenizer', 'LayoutLMv2Tokenizer', 'LayoutLMv3Tokenizer', 'LayoutXLMTokenizer', 'LongformerTokenizer', 'LEDTokenizer', 'LxmertTokenizer', 'MarkupLMTokenizer', 'MBartTokenizer', 'MBart50Tokenizer', 'MPNetTokenizer', 'MobileBertTokenizer', 'MvpTokenizer', 'NllbTokenizer', 'OpenAIGPTTokenizer', 'PegasusTokenizer', 'Qwen2Tokenizer', 'RealmTokenizer', 'ReformerTokenizer', 'RemBertTokenizer', 'RetriBertTokenizer', 'RobertaTokenizer', 'RoFormerTokenizer', 'SeamlessM4TTokenizer', 'SqueezeBertTokenizer', 'T5Tokenizer', 'UdopTokenizer', 'WhisperTokenizer', 'XLMRobertaTokenizer', 'XLNetTokenizer', 'SplinterTokenizer', 'XGLMTokenizer', 'LlamaTokenizer', 'CodeLlamaTokenizer', 'GemmaTokenizer', 'Phi3Tokenizer']
