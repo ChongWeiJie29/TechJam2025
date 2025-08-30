@@ -1,0 +1,9 @@
+*.pyc
+*.swp
+*.pkl
+*.pth
+result*
+weights*
+output*
+recognition_result*
+paddle_test*

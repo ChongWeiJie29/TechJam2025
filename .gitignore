@@ -37,3 +37,10 @@ yarn-error.*
 *.tsbuildinfo
 
 .env
+
+*venv
+*datasets
+*models
+*runs
+*yolo11n.pt
+
