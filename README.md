@@ -43,12 +43,12 @@ Training:
 
 All models were trained with supervised fine tuning. The YOLO model was trained with a dataset of ~3000 images with labelled bounding boxes of the various relevant objects in the photo. For semantic PII text detection, we explored distilbert and DeBERTaV3. For distilbert, we gathered a custom dataset with the label of the specific PII present in the text. For DeBERTaV3, the model was trained using masked privacy tokens, predicting probabilities of various start and end positions for various labelled PII words. We ultimately decided on DeBERTaV3 due to its ability to segment out the NER positions and labels with relatively high accuracy, likely due to its novel disentangled attention and enhanced masked decoding.
 
-## How to run our program
+## Two ways to use our app
+- Using our server:
+1) You are good to go!
 
-Using our server:
 
-Setting up our code (deployment folder) on your server:
-
+- Setting up our code (deployment folder) on your server:
 1) Create a Ngrok account and set up ngrok authentication token using the command ```./ngrok authtoken <token>``` (token is from your ngrok account) (instructions can be found here https://www.sitepoint.com/use-ngrok-test-local-site/)
 2) install the dependencies from the deployment folder into a virtual environment ```pip install -r requirements.txt```
 3) Activate the virtual environment and open up the deployment folder
