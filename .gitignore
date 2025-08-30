@@ -44,3 +44,5 @@ yarn-error.*
 *runs
 *yolo11n.pt
 
+*__pycache__
+*pipeline_result
