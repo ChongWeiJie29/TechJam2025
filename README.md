@@ -1,6 +1,6 @@
 
 # Redactify - an AI, privacy-centric assistant
-Redactify is a mobile application that aims to protect users' privacy in the materials posted online by performing redaction on areas of images/videos that potentially contain sensitive information such as Personal Identifiable Information (PII). Powered by Computer Vision Deep Learning models, it aims to position itself as as protective layer for TikTok users to filter out sensitive information before uploading a post onto the platform, keeping users safe from potential data leakages and threats revolving their PII.
+Redactify is a cross-platform mobile application that aims to protect users' privacy in the materials posted online by performing redaction on areas of images/videos that potentially contain sensitive information such as Personal Identifiable Information (PII). Powered by Computer Vision Deep Learning models, it aims to position itself as as protective layer for TikTok users to filter out sensitive information before uploading a post onto the platform, keeping users safe from potential data leakages and threats revolving their PII. This application is also deeply integrated with TikTok, allow users to share their privacy enhanced video onto the platform conveniently.
 
 **Personal Identifiable Information (PII) is any data that can be used to identify a specific person, either directly or indirectly
 
@@ -14,6 +14,7 @@ As user-generated content on social media continues to grow, so does the risk of
 - Flexiblity of choosing the type of PII to filter before sending image/video for processing.
 - Output image/video is blurred, protecting the user from leaking their sensitive information online. 
 - Filters out PII including, but not limited to, faces, bar codes, credit cards, passwords, emails and zipcodes. 
+- Allows users to share redacted video directly onto TikTok.
 
 ## Examples
 The following examples show the kinds of sensitive PII that are redacted from the user's input images:
@@ -26,8 +27,9 @@ The following examples show the kinds of sensitive PII that are redacted from th
 4. User chooses types of sensitive information to redact from image/video by selecting from the dropdown menu.
 5. User confirms decision and presses the button to send.
 6. After a short moment, the resulting redacted image/video is rendered onto the screen, allowing the user to save the redacted image/video to their phone storage.
+7. User can share the redacted video directly onto TikTok.
 
-![appflow_image](appflow.png)
+![app_image](app.png)
 
 ## Architecture
 ![architecture_image](architecture.png)
