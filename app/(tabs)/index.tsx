@@ -48,7 +48,7 @@ export default function HomeScreen() {
         });
         outputs.push(processed ?? item);
 
-        // Update results incrementally so the carousel can show items as they finish
+        // update results incrementally so the carousel can show items as they finish
         setRedacted({ media: [...outputs], classes: redactionClasses });
         setProcessedCount(i + 1);
       }
