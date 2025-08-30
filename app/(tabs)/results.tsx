@@ -1,13 +1,21 @@
-import { Pressable, StyleSheet, View, Alert } from "react-native";
+import {
+  Pressable,
+  StyleSheet,
+  View,
+  Alert,
+  Share,
+  Platform,
+} from "react-native";
+import { useState } from "react";
 import * as MediaLibrary from "expo-media-library";
 import * as FileSystem from "expo-file-system";
-import { useState } from "react";
 
 import ParallaxScrollView from "@/components/ParallaxScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import MediaCarousel from "@/components/MediaCarousel";
+
 import { useRedaction } from "@/contexts/RedactionContext";
 
 export default function Results() {
@@ -15,6 +23,7 @@ export default function Results() {
   const [permission, requestPermission] = MediaLibrary.usePermissions();
   const [downloadingAll, setDownloadingAll] = useState(false);
   const [downloadingIndex, setDownloadingIndex] = useState<number | null>(null);
+  const [sharingIndex, setSharingIndex] = useState<number | null>(null);
 
   const ensurePerm = async () => {
     console.log("Current permission:", permission);
@@ -72,6 +81,22 @@ export default function Results() {
     }
   };
 
+  const shareItem = async (idx: number) => {
+    try {
+      setSharingIndex(idx);
+      const uri = finalMedia[idx].uri;
+      if (Platform.OS === "ios") {
+        await Share.share({ url: uri });
+      } else {
+        await Share.share({ message: uri, url: uri });
+      }
+    } catch (e) {
+      Alert.alert("Share failed", "Unable to share this item.");
+    } finally {
+      setSharingIndex(null);
+    }
+  };
+
   const handleClear = () => {
     if (finalMedia.length === 0) {
       clear();
@@ -106,10 +131,7 @@ export default function Results() {
         ]}
       >
         <ThemedText type="title">Redaction Results</ThemedText>
-        <Pressable
-          onPress={handleClear}
-          style={styles.actionButton}
-        >
+        <Pressable onPress={handleClear} style={styles.actionButton}>
           <ThemedText type="link">Clear</ThemedText>
         </Pressable>
       </ThemedView>
@@ -138,24 +160,42 @@ export default function Results() {
               </ThemedText>
             </Pressable>
             {finalMedia.map((m, idx) => (
-              <Pressable
-                key={m.uri + idx}
-                onPress={() => downloadItem(idx)}
-                disabled={downloadingIndex === idx}
-                style={[
-                  styles.actionButton,
-                  {
-                    alignSelf: "flex-start",
-                    opacity: downloadingIndex === idx ? 0.6 : 1,
-                  },
-                ]}
-              >
-                <ThemedText type="link">
-                  {downloadingIndex === idx
-                    ? "Downloading..."
-                    : `Download item ${idx + 1}`}
-                </ThemedText>
-              </Pressable>
+              <View key={m.uri + idx} style={{ flexDirection: "row", gap: 8 }}>
+                <Pressable
+                  onPress={() => downloadItem(idx)}
+                  disabled={downloadingIndex === idx}
+                  style={[
+                    styles.actionButton,
+                    {
+                      alignSelf: "flex-start",
+                      opacity: downloadingIndex === idx ? 0.6 : 1,
+                    },
+                  ]}
+                >
+                  <ThemedText type="link">
+                    {downloadingIndex === idx
+                      ? "Downloading..."
+                      : `Download item ${idx + 1}`}
+                  </ThemedText>
+                </Pressable>
+                <Pressable
+                  onPress={() => shareItem(idx)}
+                  disabled={sharingIndex === idx}
+                  style={[
+                    styles.actionButton,
+                    {
+                      alignSelf: "flex-start",
+                      opacity: sharingIndex === idx ? 0.6 : 1,
+                    },
+                  ]}
+                >
+                  <ThemedText type="link">
+                    {sharingIndex === idx
+                      ? "Sharing..."
+                      : `Share item ${idx + 1}`}
+                  </ThemedText>
+                </Pressable>
+              </View>
             ))}
           </View>
         </ThemedView>

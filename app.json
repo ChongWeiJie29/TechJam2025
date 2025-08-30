@@ -9,7 +9,14 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.zeeeing.redactify-v2",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Allow Redactify to use your camera to capture photos and videos for redaction.",
+        "NSPhotoLibraryAddUsageDescription": "Allow Redactify to save redacted images and videos to your photo library.",
+        "NSPhotoLibraryUsageDescription": "Allow Redactify to access your photo library to select media for redaction.",
+        "NSMicrophoneUsageDescription": "Allow Redactify to use your microphone when recording videos."
+      }
     },
     "android": {
       "adaptiveIcon": {

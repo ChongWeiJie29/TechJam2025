@@ -2,9 +2,7 @@ import type { MediaItem, ProcessRedactionParams } from "@/types/types";
 import * as FileSystem from "expo-file-system";
 import { Platform } from "react-native";
 
-const baseUrl =
-  (process.env.EXPO_PUBLIC_API_URL as string | undefined) ??
-  "http://localhost:3000/blur";
+const baseUrl = process.env.EXPO_PUBLIC_API_URL as string;
 
 function simpleMime(kind: "image" | "video") {
   return kind === "image" ? "image/jpeg" : "video/mp4";
@@ -48,7 +46,7 @@ export async function processRedaction({
   const name = media.type === "image" ? "upload.jpg" : "upload.mp4";
   const mime = simpleMime(media.type);
 
-  // Backend expects a single 'file' field
+  // backend expects single 'file' field
   formData.append("file", { uri: media.uri, name, type: mime } as any);
   formData.append("filters", (classes ?? []).join(","));
 
@@ -64,7 +62,6 @@ export async function processRedaction({
     const response = await fetch(baseUrl, {
       method: "POST",
       body: formData,
-      // Let fetch set Content-Type boundary automatically
     });
 
     const duration = Date.now() - started;
@@ -83,7 +80,10 @@ export async function processRedaction({
       } catch {
         try {
           const text = await response.text();
-          console.error("[processRedaction] Error body (text)", text?.slice(0, 500));
+          console.error(
+            "[processRedaction] Error body (text)",
+            text?.slice(0, 500)
+          );
         } catch {}
       }
       return null;
@@ -95,14 +95,7 @@ export async function processRedaction({
       ? "image"
       : media.type;
 
-    if (Platform.OS === "web") {
-      const blob = await response.blob();
-      const objectUrl = URL.createObjectURL(blob);
-      console.log("[processRedaction] Created object URL", objectUrl);
-      return { uri: objectUrl, type: kind };
-    }
-
-    // Native: save binary to a temp file as base64
+    // save binary to a temp file as base64
     const ab = await response.arrayBuffer();
     const base64 = toBase64(new Uint8Array(ab));
     const fileExt = fallbackExtFromContentType(ct, kind);

@@ -1,6 +1,6 @@
-import { Image } from "expo-image";
 import { useState } from "react";
 import { Alert, Pressable, StyleSheet, View } from "react-native";
+import { Image } from "expo-image";
 
 import CameraModal from "@/components/CameraModal";
 import { HelloWave } from "@/components/HelloWave";
@@ -111,11 +111,11 @@ export default function HomeScreen() {
 
         <ThemedView style={styles.stepContainer}>
           <ThemedText type="subtitle">
-            Step 3: Select properties you want to omit from redaction
+            Step 3: Select properties you want to OMIT from redaction
           </ThemedText>
           <ThemedText>
-            Tick the checkboxes of the properties you do not want to redact from your
-            media.
+            Tick the checkboxes of the properties you do NOT want to redact from
+            your media.
           </ThemedText>
           <RedactionOptions
             value={redactionClasses}
