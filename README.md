@@ -33,11 +33,19 @@ The following examples show the kinds of sensitive PII that are redacted from th
 - ML: OpenCV, HuggingFace
 - Libraries: [PP-OCR](https://github.com/PaddlePaddle/Paddle) (Text Detection & Text Recognition), [YOLOv11](https://docs.ultralytics.com/models/yolo11/) (Face, Bar Code, Credit Card detection)
 
+## Machine Learning Pipeline 
+
+Inference Stage:
+
+We run 2 models in parallel, one for object-based PII like faces, barcodes and credit cards, and another for text-based PII, such as address, emails, phone number. The object based pipeline uses a multiclass detection variant of a YOLOv11 model to detect. The text based pipeline uses PaddlePaddle OCR to detect text locations, parse them into words. We then run the text through a finetuned LLM model to detect chunks of text which are deemed as PII. Finally, we add gaussian noise to them using the bounding box coordinates. We used PaddlePaddle OCR out of the box as it was a sufficient solution for our Proof of Concept. While we also explored CRAFT for text detection, we ultimately did not use it in our final pipeline as PaddlePaddle OCR came with its own text detection pipeline that was much more efficient and accurate.
+
+Training:
+
+All models were trained with supervised fine tuning. The YOLO model was trained with a dataset of ~3000 images with labelled bounding boxes of the various relevant objects in the photo. For semantic PII text detection, we explored distilbert and DeBERTaV3. For distilbert, we gathered a custom dataset with the label of the specific PII present in the text. For DeBERTaV3, the model was trained using masked privacy tokens, predicting probabilities of various start and end positions for various labelled PII words. We ultimately decided on DeBERTaV3 due to its ability to segment out the NER positions and labels with relatively high accuracy, likely due to its novel disentangled attention and enhanced masked decoding.
+
 ## How to run our program
+
 Using our server:
-
-
-
 
 Setting up our code (deployment folder) on your server:
 
@@ -46,4 +54,3 @@ Setting up our code (deployment folder) on your server:
 3) Activate the virtual environment and open up the deployment folder
 4) Run ```python -m uvicorn main:app --reload --port 8000``` to start the server
 5) Run ```ngrok http 8000``` to enable remote access to the server
-
